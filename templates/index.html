@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ascii-Art-Web</title>
+    <link rel = "stylesheet" href ="/static/css/style.css">
+</head>
+<body>
+
+    <!-- <Project Name> -->
+
+    <div class="Input">
+        <form action="/ascii-art" method="post">
+            <label for="inputString"><strong>Input Text:</strong></label> <br> <br>
+            <textarea id="inputString" name="inputString"  placeholder="Type Something..." rows="4" cols="50" autofocus>{{ .InputString }}</textarea>
+            <br><br>
+
+            <label for="banner"><strong>Choose Banner File</strong></label> 
+           <select name="banner" id="banner">
+              <option value="Standard" {{ if eq .Banner "Standard" }}selected{{ end }}>Standard</option>
+              <option value="Thinkertoy" {{ if eq .Banner "Thinkertoy" }}selected{{ end }}>Thinkertoy</option>
+              <option value="Shadow" {{ if eq .Banner "Shadow" }}selected{{ end }}>Shadow</option>
+            </select>
+            <br><br>
+            <div class="buttons-container">
+                 <button type="submit">Generate ASCII Art</button>
+                 <a href="/" class="clear-btn">Clear</a>
+            </div>
+        </form>
+    </div>
+{{ if .ErrorMessage }}
+<div class="error-box">
+    {{ .ErrorMessage }}
+</div>
+{{ end }}
+{{ if .AsciiResult }}
+<div class ="Result">
+    <pre class = "Result-Pre">{{ .AsciiResult }}</pre>
+</div>
+{{ end }}
+
+</body>
+</html>

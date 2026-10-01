@@ -1,0 +1,16 @@
+# Version control
+.git
+.gitignore
+
+# IDE and OS files
+.vscode
+.idea
+.DS_Store
+
+# Docker files
+Dockerfile
+.dockerignore
+
+# Build artifacts (ignore locally built binaries)
+ascii-art-web
+*.exe

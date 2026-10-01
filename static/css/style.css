@@ -1,0 +1,205 @@
+/* ==========================================================================
+   1. Design Tokens & Variables
+   ========================================================================== */
+:root {
+    --bg-main: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.9);
+    --card-result-bg: #1e293b;
+    --border-color: #334155;
+    --input-border: #475569;
+    --text-primary: #f8fafc;
+    --primary-color: #38bdf8;
+    --primary-hover: #0284c7;
+    --danger-color: #ef4444;
+    --danger-hover: #dc2626;
+    --error-bg: #450a0a;
+    --error-border: #991b1b;
+    --error-text: #fca5a5;
+}
+
+/* ==========================================================================
+   2. Global / Body
+   ========================================================================== */
+body {
+    background-color: var(--bg-main);
+    background-image: url(../images/1.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh; /*view port height 1vh = 1%*/
+    color: var(--text-primary);
+    font-family: sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+}
+
+/* ==========================================================================
+   3. Input Form Card
+   ========================================================================== */
+.Input {
+    background-color: var(--card-bg);
+    backdrop-filter: blur(4px);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 24px;
+    max-width: 600px;
+    width: 90%;
+    margin: 60px auto 30px auto;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   4. Form Controls
+   ========================================================================== */
+textarea {
+    width: 100%;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    padding: 12px;
+    margin-top: 12px;
+    margin-bottom: 16px;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+select {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    padding: 8px 14px;
+    margin-left: 8px;
+    cursor: pointer;
+}
+
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* ==========================================================================
+   5. Buttons & Actions
+   ========================================================================== */
+.buttons-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+   
+}
+
+button {
+    background-color: var(--primary-color);
+    color: var(--bg-main);
+    font-weight: bold;
+    font-size: 15px;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 24px;
+    cursor: pointer;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.clear-btn {
+    background-color: var(--danger-color);
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 15px;
+    text-decoration: none;
+    border-radius: 6px;
+    padding: 0 24px;
+    cursor: pointer;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.clear-btn:hover {
+    background-color: var(--danger-hover);
+}
+
+.clear-btn:active {
+    transform: scale(0.97);
+}
+
+/* ==========================================================================
+   6. Result & Output Display
+   ========================================================================== */
+.Result {
+    background-color: var(--card-result-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 90%;
+    margin: 24px auto;
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+    color: var(--primary-color);
+    text-align: left;
+    font-family: monospace;
+    font-size: 14px;
+    line-height: 1;
+}
+
+
+/* ==========================================================================
+   7. Error Message Box
+   ========================================================================== */
+.error-box {
+    background-color: var(--error-bg);
+    border: 1px solid var(--error-border);
+    color: var(--error-text);
+    padding: 12px 20px;
+    border-radius: 6px;
+    max-width: 600px;
+    width: 90%;
+    margin: 15px auto;
+    font-weight: bold;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   8. Responsive Design (Mobile)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .Input {
+        margin-top: 40px;
+        padding: 16px;
+    }
+
+    .buttons-container {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    button,
+    .clear-btn {
+        width: 100%;
+    }
+}
