@@ -56,6 +56,9 @@ body {
    ========================================================================== */
 textarea {
     width: 100%;
+    min-height: 80px;
+    max-height: 250px;
+    resize: vertical;
     background-color: var(--bg-main);
     color: var(--text-primary);
     border: 1px solid var(--input-border);
@@ -66,7 +69,7 @@ textarea {
     font-family: inherit;
     font-size: 14px;
     box-sizing: border-box;
-    resize: vertical;
+   
 }
 
 select {
@@ -157,16 +160,21 @@ button:active {
     padding: 20px;
     max-width: 90%;
     margin: 24px auto;
+
+    /* Make it a scrollable flex container */
     display: flex;
-    justify-content: center;
     overflow-x: auto;
-    color: var(--primary-color);
+}
+.Result pre {
+    margin: auto;
+    
     text-align: left;
+    white-space: pre;
+    color: var(--primary-color);
     font-family: monospace;
     font-size: 14px;
     line-height: 1;
 }
-
 
 /* ==========================================================================
    7. Error Message Box

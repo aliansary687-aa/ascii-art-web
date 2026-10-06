@@ -3,6 +3,7 @@ LABEL author="Fady"
 LABEL description="ASCII art web server"
 LABEL version="1.0"
 WORKDIR /app
+COPY go.mod /app/
 COPY . .
 RUN go build -o server .
 FROM scratch
