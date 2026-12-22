@@ -5,7 +5,7 @@ LABEL version="1.0"
 WORKDIR /app
 COPY go.mod /app/
 COPY . .
-RUN go build -o server .
+RUN CGO_ENABLED=0 go build -o server .
 FROM scratch
 WORKDIR /app
 COPY --from=builder /app/server .
