@@ -2,7 +2,11 @@
 
 A web front end for ASCII art: type some text, pick a banner, and get block letters back in the browser. Go standard library only, with a dark single-page UI and a Docker image.
 
-This was a 01Coding project. The original repository on the platform's Gitea server is under Elamir Galal's account and its commit history is his; the Dockerfile also carries a `LABEL author="Fady"` from the original repo.
+Built by Ali Ansary, Fady Wadee and Elamir Galal together as the 01Coding ascii-art-web, stylize and dockerize project. The original repository and its commit history sit under Elamir Galal's account on the 01Coding Gitea server, and the Dockerfile carries a `LABEL author="Fady"` from that repo.
+
+![Demo: typing Hello, choosing Shadow, and generating ASCII art](docs/demo.gif)
+
+[Watch the MP4](docs/demo.mp4).
 
 ## What it does
 
