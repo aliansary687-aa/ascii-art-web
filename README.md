@@ -2,7 +2,7 @@
 
 A web front end for ASCII art: type some text, pick a banner, and get block letters back in the browser. Go standard library only, with a dark single-page UI and a Docker image.
 
-01Coding project.
+A 01Coding project, built pair-to-pair with fellow students.
 
 Built together by Ali Ansary, Fady Wadee and Elamir Galal.
 
