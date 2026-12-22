@@ -8,7 +8,7 @@ import (
 	"net/http"
 )
 
-// Page Data This struct hold the data that will be passed to the template file.
+// PageData is the data the template renders.
 type PageData struct {
 	AsciiResult  string
 	ErrorMessage string
@@ -40,7 +40,6 @@ func render(w http.ResponseWriter, status int, data PageData) {
 }
 
 // HomeHandler serves the landing page.
-// It takes http.ResponseWriter and a http.Request
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "405 Method Not Allowed", http.StatusMethodNotAllowed)
@@ -53,8 +52,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 	render(w, http.StatusOK, PageData{})
 }
 
-// AsciiHandler Handle the Generation Request.
-// It takes http.ResponseWriter and a http.Request,
+// AsciiHandler handles a generation request from the form.
 func AsciiHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		http.Error(w, "405 Method Not Allowed", http.StatusMethodNotAllowed)

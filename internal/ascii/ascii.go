@@ -31,8 +31,7 @@ func InitBanners(bannerDir string) error {
 	return nil
 }
 
-// GenerateAscii Generates the required Ascii Art.
-// It takes the name of the banner file and the input string and returns the result and an error.
+// GenerateAscii renders inputString with the named banner.
 func GenerateAscii(bannerFile, inputString string) (string, error) {
 	bannerFile = strings.ToLower(bannerFile)
 	fileData, ok := banners[bannerFile]
@@ -55,8 +54,7 @@ func ValidateInput(s string) error {
 	return nil
 }
 
-// getAscii returns the ascii from the file.
-// It takes the input string and the file data then returns the file data and an error.
+// getAscii renders input with the banner lines in fileData.
 func getAscii(input string, fileData []string) string {
 	var result strings.Builder
 	input = strings.ReplaceAll(input, "\r\n", "\n")
@@ -75,7 +73,10 @@ func getAscii(input string, fileData []string) string {
 			result.WriteByte('\n')
 			continue
 		}
-		for row := 1; row <= 8; row++ { // Hello
+		// Every character occupies nine lines in a banner file: a blank
+		// separator line at the top, then its eight rows. row counts those
+		// eight rows, so the line for a character is (char-32)*9 + row.
+		for row := 1; row <= 8; row++ {
 			for _, char := range word {
 
 				line := int(char-32)*9 + row

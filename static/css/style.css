@@ -27,7 +27,7 @@ body {
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
-    min-height: 100vh; /*view port height 1vh = 1%*/
+    min-height: 100vh;
     color: var(--text-primary);
     font-family: sans-serif;
     text-align: center;
